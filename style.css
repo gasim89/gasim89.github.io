@@ -1,0 +1,216 @@
+/* قاسم عبدو — موقع شخصي ثابت */
+/* ألوان مستوحاة من علم السودان: أحمر، أبيض، أسود، أخضر */
+
+:root {
+  --bg: #111417;
+  --bg-soft: #1a1e23;
+  --card: #20252b;
+  --text: #f2f2f2;
+  --muted: #c9cdd3;
+  --red: #d21034;
+  --green: #007229;
+  --gold: #f5b301;
+  --border: #333a42;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* الشريط العلوي */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.5rem;
+  background: rgba(17, 20, 23, 0.96);
+  border-bottom: 3px solid var(--red);
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.topbar nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+.topbar nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+.topbar nav a:hover { color: var(--gold); }
+
+/* البطل */
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem 3.5rem;
+  background: linear-gradient(180deg, #171b1f 0%, var(--bg) 100%);
+}
+
+.flag-strip {
+  display: flex;
+  width: 180px;
+  height: 10px;
+  margin: 0 auto 1.5rem;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.flag-strip span { flex: 1; }
+.flag-strip .red { background: var(--red); }
+.flag-strip .white { background: #fff; }
+.flag-strip .black { background: #000; border-top: 1px solid #444; border-bottom: 1px solid #444; }
+
+.hero h1 {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.tagline {
+  max-width: 640px;
+  margin: 1rem auto 2rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+.tagline strong { color: var(--text); }
+
+.hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* أزرار */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.btn-primary { background: var(--red); color: #fff; }
+.btn-primary:hover { background: #a80d29; }
+.btn-outline { border-color: var(--green); color: #7ee2a0; }
+.btn-outline:hover { background: var(--green); color: #fff; }
+
+/* الأقسام */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.section:first-of-type { border-top: none; }
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+}
+h3 { margin: 0 0 0.3rem; font-size: 1.25rem; }
+
+p { margin: 0 0 1rem; }
+.section > p { color: var(--muted); }
+.section > p strong { color: var(--text); }
+
+/* معرض صور اللعبة */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
+  margin: 1.5rem 0;
+}
+.gallery figure {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gallery figcaption {
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.coming-soon {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.4rem;
+  border: 2px dashed var(--gold);
+  border-radius: 8px;
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+/* روابط القناة */
+.links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+/* المشاريع */
+.projects {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.projects li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 1.2rem 1.4rem;
+}
+.projects p { color: var(--muted); margin: 0; }
+.projects a { color: var(--gold); }
+.projects a:hover { color: #fff; }
+
+/* تواصل */
+.email {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+  direction: ltr;
+  display: inline-block;
+}
+.email:hover { color: #fff; }
+
+/* التذييل */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 3px solid var(--green);
+  color: var(--muted);
+}
+footer p { margin: 0; }
+
+/* موبايل */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.6rem; }
+  .topbar { padding: 0.7rem 1rem; }
+  .topbar nav { gap: 0.8rem; }
+}
