@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="قاسم عبدو — مصمم ومطور لعبة يازول، صاحب صفحة يازول بلس التقنية السودانية.">
-<title>قاسم عبدو | يازول</title>
+<meta name="description" content="يازول+ — متجر تطبيقات يازول بلس استديو. حمّل لعبة يازول مباشرة من الموقع.">
+<title>يازول+ | المتجر</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
@@ -13,115 +14,97 @@
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#top">قاسم عبدو</a>
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="شعار يازول بلس استديو"> يازول+</a>
   <nav>
-    <a href="#game">لعبة يازول</a>
-    <a href="#channel">القناة</a>
-    <a href="#projects">مشاريع</a>
-    <a href="#contact">تواصل</a>
+    <a href="#games">ألعاب</a>
+    <a href="#apps">تطبيقات</a>
+    <a href="#about">عن يازول+</a>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- البطل -->
+  <!-- ترويسة المتجر -->
   <section class="hero">
     <div class="flag-strip" aria-hidden="true"><span class="red"></span><span class="white"></span><span class="black"></span></div>
-    <h1>قاسم عبدو</h1>
-    <p class="tagline">مصمم ومطور لعبة <strong>يازول</strong> — وصاحب صفحة <strong>يازول بلس</strong> التقنية السودانية</p>
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="#game">لعبة يازول</a>
-      <a class="btn btn-outline" href="#contact">تواصل معي</a>
+    <h1>يازول+</h1>
+    <p class="tagline">متجر تطبيقات <strong>يازول بلس استديو</strong> — حمّل تطبيقاتنا مباشرة من الموقع، مجاناً</p>
+    <div class="search-box">
+      <input type="search" id="search" placeholder="ابحث عن تطبيق…" aria-label="ابحث عن تطبيق">
     </div>
   </section>
 
-  <!-- عني -->
+  <!-- ألعاب -->
+  <section class="section" id="games">
+    <div class="section-head">
+      <img class="section-logo" src="assets/app-icon.png" alt="لوغو قسم الألعاب — أيقونة لعبة يازول">
+      <h2>ألعاب</h2>
+    </div>
+    <p>ألعابنا — تحميل مباشر، بلا متاجر وسيطة.</p>
+
+    <div class="app-grid" id="app-grid">
+      <article class="app-card" data-name="يازول yazol لعبة قيادة الخرطوم">
+        <a class="app-card-link" href="yazol.html">
+          <img class="app-icon" src="assets/app-icon.png" alt="أيقونة لعبة يازول">
+          <div class="app-card-body">
+            <h3>يازول</h3>
+            <p class="app-meta">الإصدار 7.8 &nbsp;•&nbsp; 134 ميغابايت &nbsp;•&nbsp; أندرويد</p>
+            <p class="app-desc">لعبة قيادة واقعية في الخرطوم بمقياس 1:1 — الخرطوم وأم درمان وبحري، بسيارات ومبانٍ ومعالم حقيقية.</p>
+            <span class="btn btn-primary app-download">تحميل</span>
+          </div>
+        </a>
+      </article>
+    </div>
+    <p class="no-results" id="no-results" hidden>لا توجد نتائج مطابقة لبحثك.</p>
+  </section>
+
+  <!-- تطبيقات -->
+  <section class="section" id="apps">
+    <div class="section-head">
+      <img class="section-logo" src="assets/apps-icon.svg" alt="لوغو قسم التطبيقات">
+      <h2>تطبيقات</h2>
+    </div>
+    <p>تطبيقاتنا الأخرى — تحميل مباشر، بلا متاجر وسيطة.</p>
+    <div class="empty-state">لا توجد تطبيقات بعد — جديدة قريباً.</div>
+  </section>
+
+  <!-- عن يازول+ -->
   <section class="section" id="about">
-    <h2>عني</h2>
+    <h2>عن يازول+</h2>
     <p>
-      أنا قاسم عبدالحميد (قاسم عبدو)، من السودان. أبني لعبة قيادة واقعية عن الخرطوم،
-      وأدير صفحة يازول بلس — صفحة تقنية سودانية — وقناة يازول بلس استديو.
-      شغلي كله عن السودان: مدنه، وناسه، وتفاصيل حياته اليومية.
+      نحن <strong>فريق يازول+</strong> — استديو يازول بلس: نطوّر لعبة
+      <strong>يازول</strong>، وندير صفحة <strong>يازول بلس</strong> التقنية السودانية.
+      شغلنا كله عن السودان: مدنه، وناسه، وتفاصيل حياته اليومية.
     </p>
-  </section>
-
-  <!-- اللعبة -->
-  <section class="section" id="game">
-    <h2>لعبة يازول</h2>
-    <p>
-      لعبة قيادة واقعية في الخرطوم بمقياس 1:1 — الخرطوم وأم درمان وبحري —
-      بسيارات ومبانٍ ومعالم حقيقية: فندق كورنثيا، الجامع الكبير، ست الشاي،
-      وأحياء الخرطوم كما هي في الواقع.
-    </p>
-
-    <div class="gallery">
-      <figure>
-        <img src="assets/shot-corinthia.png" alt="فندق كورنثيا على شارع النيل في لعبة يازول" loading="lazy">
-        <figcaption>فندق كورنثيا — شارع النيل</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/shot-grand-mosque.png" alt="الجامع الكبير في لعبة يازول" loading="lazy">
-        <figcaption>الجامع الكبير</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/shot-tea-stall.png" alt="ست شاي في شارع أفريقيا في لعبة يازول" loading="lazy">
-        <figcaption>ست الشاي — شارع أفريقيا</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/shot-amarat.png" alt="حي العمارات في لعبة يازول" loading="lazy">
-        <figcaption>حي العمارات</figcaption>
-      </figure>
-    </div>
-
-    <p class="coming-soon">التحميل قريباً</p>
-  </section>
-
-  <!-- القناة -->
-  <section class="section" id="channel">
-    <h2>قناة يازول بلس استديو</h2>
-    <p>ترندات سودانية وعربية وعالمية بأسلوب ستيك مان — شورتات كل يوم وفيديو طويل كل جمعة.</p>
     <div class="links">
-      <a class="btn btn-primary" href="https://www.tiktok.com/@yoota902" target="_blank" rel="noopener">تيك توك — ‎@yoota902</a>
-      <a class="btn btn-primary" href="https://www.youtube.com/@SM-12" target="_blank" rel="noopener">يوتيوب — ‎@SM-12</a>
       <a class="btn btn-outline" href="https://www.facebook.com/yazooole" target="_blank" rel="noopener">فيسبوك — يازول بلس</a>
+      <a class="btn btn-outline" href="mailto:xgasim@gmail.com">xgasim@gmail.com</a>
     </div>
-  </section>
-
-  <!-- مشاريع -->
-  <section class="section" id="projects">
-    <h2>مشاريع أخرى</h2>
-    <ul class="projects">
-      <li>
-        <h3>رواية سودانية</h3>
-        <p>سرد متصل، غموض، وحوار بلهجة خرطومية.</p>
-      </li>
-      <li>
-        <h3>مبادرة سحائب الخير</h3>
-        <p>مبادرة سودانية بهوية بصرية وأهداف وشعار وخطة.</p>
-      </li>
-      <li>
-        <h3>تصاميم سودانية</h3>
-        <p>التنوع والزراعة والنيل والآثار والملابس والتراث.</p>
-      </li>
-      <li>
-        <h3><a href="https://edu.baldna.gov.sd" target="_blank" rel="noopener">edu.baldna.gov.sd</a></h3>
-        <p>موقع بنيته بنفسي.</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- تواصل -->
-  <section class="section" id="contact">
-    <h2>تواصل</h2>
-    <p>للتواصل والاقتراحات:</p>
-    <p><a class="email" href="mailto:xgasim@gmail.com">xgasim@gmail.com</a></p>
   </section>
 
 </main>
 
 <footer>
-  <p>© قاسم عبدو — يازول</p>
+  <p>© يازول+ — يازول بلس استديو</p>
 </footer>
+
+<script>
+(function () {
+  var input = document.getElementById('search');
+  var grid = document.getElementById('app-grid');
+  var empty = document.getElementById('no-results');
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    var visible = 0;
+    grid.querySelectorAll('.app-card').forEach(function (card) {
+      var hit = card.getAttribute('data-name').indexOf(q) !== -1;
+      card.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    empty.hidden = visible !== 0;
+  });
+})();
+</script>
 
 </body>
 </html>
