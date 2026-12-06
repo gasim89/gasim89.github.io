@@ -3,108 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="يازول+ — متجر تطبيقات يازول بلس استديو. حمّل لعبة يازول مباشرة من الموقع.">
+<meta http-equiv="refresh" content="0; url=https://store.yazolplus.workers.dev/">
+<link rel="canonical" href="https://store.yazolplus.workers.dev/">
 <title>يازول+ | المتجر</title>
-<link rel="icon" type="image/png" href="assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f172a; color: #f8fafc; font-family: system-ui, sans-serif; text-align: center; }
+  main { padding: 2rem; }
+  h1 { color: #fbbf24; margin: 0 0 1rem; }
+  a { color: #fbbf24; }
+</style>
 </head>
 <body>
-
-<header class="topbar">
-  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="شعار يازول بلس استديو"> يازول+</a>
-  <nav>
-    <a href="#games">ألعاب</a>
-    <a href="#apps">تطبيقات</a>
-    <a href="#about">عن يازول+</a>
-  </nav>
-</header>
-
-<main id="top">
-
-  <!-- ترويسة المتجر -->
-  <section class="hero">
-    <div class="flag-strip" aria-hidden="true"><span class="red"></span><span class="white"></span><span class="black"></span></div>
-    <h1>يازول+</h1>
-    <p class="tagline">متجر تطبيقات <strong>يازول بلس استديو</strong> — حمّل تطبيقاتنا مباشرة من الموقع، مجاناً</p>
-    <div class="search-box">
-      <input type="search" id="search" placeholder="ابحث عن تطبيق…" aria-label="ابحث عن تطبيق">
-    </div>
-  </section>
-
-  <!-- ألعاب -->
-  <section class="section" id="games">
-    <div class="section-head">
-      <img class="section-logo" src="assets/app-icon.png" alt="لوغو قسم الألعاب — أيقونة لعبة يازول">
-      <h2>ألعاب</h2>
-    </div>
-    <p>ألعابنا — تحميل مباشر، بلا متاجر وسيطة.</p>
-
-    <div class="app-grid" id="app-grid">
-      <article class="app-card" data-name="يازول yazol لعبة قيادة الخرطوم">
-        <a class="app-card-link" href="yazol.html">
-          <img class="app-icon" src="assets/app-icon.png" alt="أيقونة لعبة يازول">
-          <div class="app-card-body">
-            <h3>يازول</h3>
-            <p class="app-meta">الإصدار 7.8 &nbsp;•&nbsp; 134 ميغابايت &nbsp;•&nbsp; أندرويد</p>
-            <p class="app-desc">لعبة قيادة واقعية في الخرطوم بمقياس 1:1 — الخرطوم وأم درمان وبحري، بسيارات ومبانٍ ومعالم حقيقية.</p>
-            <span class="btn btn-primary app-download">تحميل</span>
-          </div>
-        </a>
-      </article>
-    </div>
-    <p class="no-results" id="no-results" hidden>لا توجد نتائج مطابقة لبحثك.</p>
-  </section>
-
-  <!-- تطبيقات -->
-  <section class="section" id="apps">
-    <div class="section-head">
-      <img class="section-logo" src="assets/apps-icon.svg" alt="لوغو قسم التطبيقات">
-      <h2>تطبيقات</h2>
-    </div>
-    <p>تطبيقاتنا الأخرى — تحميل مباشر، بلا متاجر وسيطة.</p>
-    <div class="empty-state">لا توجد تطبيقات بعد — جديدة قريباً.</div>
-  </section>
-
-  <!-- عن يازول+ -->
-  <section class="section" id="about">
-    <h2>عن يازول+</h2>
-    <p>
-      نحن <strong>فريق يازول+</strong> — استديو يازول بلس: نطوّر لعبة
-      <strong>يازول</strong>، وندير صفحة <strong>يازول بلس</strong> التقنية السودانية.
-      شغلنا كله عن السودان: مدنه، وناسه، وتفاصيل حياته اليومية.
-    </p>
-    <div class="links">
-      <a class="btn btn-outline" href="https://www.facebook.com/yazooole" target="_blank" rel="noopener">فيسبوك — يازول بلس</a>
-      <a class="btn btn-outline" href="mailto:xgasim@gmail.com">xgasim@gmail.com</a>
-    </div>
-  </section>
-
+<main>
+  <h1>يازول+</h1>
+  <p>جارٍ تحويلك إلى المتجر الجديد…</p>
+  <p><a href="https://store.yazolplus.workers.dev/">اضغط هنا إذا لم يتم تحويلك تلقائياً</a></p>
 </main>
-
-<footer>
-  <p>© يازول+ — يازول بلس استديو</p>
-</footer>
-
-<script>
-(function () {
-  var input = document.getElementById('search');
-  var grid = document.getElementById('app-grid');
-  var empty = document.getElementById('no-results');
-  input.addEventListener('input', function () {
-    var q = input.value.trim();
-    var visible = 0;
-    grid.querySelectorAll('.app-card').forEach(function (card) {
-      var hit = card.getAttribute('data-name').indexOf(q) !== -1;
-      card.style.display = hit ? '' : 'none';
-      if (hit) visible++;
-    });
-    empty.hidden = visible !== 0;
-  });
-})();
-</script>
-
+<script>window.location.replace("https://store.yazolplus.workers.dev/");</script>
 </body>
 </html>
