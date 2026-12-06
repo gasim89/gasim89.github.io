@@ -27,10 +27,8 @@
 - المطور: فريق يازول+ — تاريخ التحديث: 2026-12-03
 - ملف APK المحلي: `~/workspace/your_files/yazol-v78-apk4.apk`
   (md5‏ `fb4983c73ed160f8914361ba939b8d89` — متحقق منه)
-- رابط التحميل في الموقع (نمط GitHub القياسي):
+- رابط التحميل في الموقع (تنزيل مباشر من Google Drive — الملف مشارك للكل):
   `https://github.com/gasim89/gasim89.github.io/releases/download/v7.8/yazol-v78-apk4.apk`
-  — الـ release لسه ما اتنشأ؛ الرابط حيشتغل بعد إنشاء release بالوسم `v7.8`
-  ورفع ملف `yazol-v78-apk4.apk` فيه.
 
 ## كيف تضيف تطبيقاً جديداً (3 خطوات)
 
@@ -50,8 +48,8 @@
 2. ارفع ملفات هذا المجلد (ارفع `index.html` و`yazol.html` و`style.css`
    للجذر، ومجلد `assets/` كاملاً كما هو).
 3. تأكد من تفعيل Pages: Settings ← Pages ← Source: Deploy from a branch ← main ← /(root).
-4. أنشئ release بالوسم `v7.8` وارفع فيه `yazol-v78-apk4.apk`
-   (من `~/workspace/your_files/`) عشان رابط التحميل يشتغل.
+4. رابط التحميل في الموقع بيشير لـ Google Drive مباشرة — لو نزلت إصدار جديد،
+   ارفعه على Drive وشاركه للكل وحدّث الرابط في `yazol.html`.
 
 ## ملاحظات
 
