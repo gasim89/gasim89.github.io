@@ -28,7 +28,7 @@
 - ملف APK المحلي: `~/workspace/your_files/yazol-v78-apk4.apk`
   (md5‏ `fb4983c73ed160f8914361ba939b8d89` — متحقق منه)
 - رابط التحميل في الموقع (تنزيل مباشر من Google Drive — الملف مشارك للكل):
-  `https://github.com/gasim89/gasim89.github.io/releases/download/v7.8/yazol-v78-apk4.apk`
+  `https://drive.google.com/uc?id=1ZSmARwGrKieX-yxTMXeDXIqMzFwHLGPd&export=download`
 
 ## كيف تضيف تطبيقاً جديداً (3 خطوات)
 
