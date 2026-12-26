@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تأكيد الحساب | يازول+</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="style.css?v=4">
+<style>
+.confirm-wrap{max-width:520px;margin:48px auto;padding:0 16px}
+.confirm-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px 22px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.confirm-icon{font-size:52px;line-height:1;margin-bottom:12px}
+.confirm-card h1{font-size:24px;margin:0 0 10px}
+.confirm-card p{color:#475569;line-height:1.8;margin:0 0 16px}
+.confirm-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.confirm-actions a{text-decoration:none}
+.resend{margin-top:20px;border-top:1px solid #e5e7eb;padding-top:18px;text-align:right}
+.resend label{display:block;font-weight:700;margin-bottom:8px}
+.resend input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;margin-bottom:10px}
+.resend button,.confirm-actions .btn-install{width:100%;box-sizing:border-box;border:0;cursor:pointer;font:inherit}
+#msg{font-weight:700}
+.msg-ok{color:#01875f}.msg-err{color:#c62828}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548008267020034" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="شعار يازول بلس استديو"> يازول+</a>
+</header>
+<main class="confirm-wrap">
+  <section class="confirm-card" aria-live="polite">
+    <div class="confirm-icon" id="icon">⏳</div>
+    <h1 id="title">جاري تأكيد حسابك…</h1>
+    <p id="text">استنى لحظة، بنتحقق من رابط التأكيد.</p>
+    <p id="msg"></p>
+
+    <form class="resend" id="recovery-form" hidden>
+      <label for="new-password">كلمة المرور الجديدة</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="6" required placeholder="6 حروف على الأقل">
+      <button class="btn-install" type="submit">حفظ كلمة المرور الجديدة</button>
+    </form>
+
+    <form class="resend" id="resend-form" hidden>
+      <label for="resend-email">إرسال رابط تأكيد جديد</label>
+      <input id="resend-email" type="email" autocomplete="email" required placeholder="بريدك الإلكتروني">
+      <button class="btn-install" type="submit">أرسل الرابط مرة أخرى</button>
+    </form>
+
+    <div class="confirm-actions">
+      <a class="btn-install" href="index.html">رجوع لمتجر يازول+</a>
+      <a class="btn-outline" href="upload.html">رفع تطبيق</a>
+    </div>
+  </section>
+</main>
+<footer><p>© يازول+ — يازول بلس استديو</p></footer>
+<script>
+(function () {
+  var SUPABASE_URL = "https://qfxeuklgvryvapdlchsw.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmeGV1a2xndnJ5dmFwZGxjaHN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjE1NDgsImV4cCI6MjExMjIzNzU0OH0.2RPTTUE6wsuWRdnu9-NFBTF6o5_wG0G951DBX4VRi44";
+  var SESSION_KEY = "yazolplus_session";
+
+  // Supabase بيرجع التوكنات في الـ hash بعد التأكيد، والأخطاء في الـ hash
+  // أو الـ query — بنقرأ الاتنين.
+  var params = new URLSearchParams(location.search);
+  new URLSearchParams(location.hash.replace(/^#/, "")).forEach(function (v, k) { params.set(k, v); });
+
+  var icon = document.getElementById("icon");
+  var title = document.getElementById("title");
+  var text = document.getElementById("text");
+  var msg = document.getElementById("msg");
+  var resendForm = document.getElementById("resend-form");
+  var recoveryForm = document.getElementById("recovery-form");
+  var accessToken = params.get("access_token");
+  var refreshToken = params.get("refresh_token");
+  var type = params.get("type") || "";
+
+  function cleanUrl() {
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+  function show(okIcon, okTitle, okText) {
+    icon.textContent = okIcon;
+    title.textContent = okTitle;
+    text.textContent = okText;
+  }
+  function showMsg(t, ok) {
+    msg.textContent = t || "";
+    msg.className = ok ? "msg-ok" : "msg-err";
+  }
+
+  resendForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById("resend-email").value.trim();
+    showMsg("جاري الإرسال…", true);
+    try {
+      var res = await fetch(SUPABASE_URL + "/auth/v1/resend", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "signup", email: email })
+      });
+      if (!res.ok) throw new Error("resend " + res.status);
+      showMsg("أُرسل رابط تأكيد جديد إلى بريدك — افتحه واضغط «تأكيد الحساب».", true);
+    } catch (e) {
+      showMsg("فشل الإرسال — راجع البريد وحاول مرة أخرى بعد قليل.", false);
+    }
+  });
+
+  recoveryForm.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    var password = document.getElementById("new-password").value;
+    showMsg("جاري الحفظ…", true);
+    try {
+      var res = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + accessToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password: password })
+      });
+      if (!res.ok) throw new Error("update " + res.status);
+      recoveryForm.hidden = true;
+      show("✅", "تم تغيير كلمة المرور", "حُفظت كلمة المرور الجديدة — سجّل الدخول بها من تطبيق المتجر.");
+      showMsg("", true);
+    } catch (e) {
+      showMsg("فشل حفظ كلمة المرور — ربما انتهى الرابط، اطلب إعادة تعيين جديدة.", false);
+    }
+  });
+
+  async function run() {
+    var error = params.get("error") || params.get("error_code");
+    if (error) {
+      cleanUrl();
+      show("⚠️", "رابط التأكيد ما اشتغل",
+        "انتهى هذا الرابط أو استُخدم من قبل. إذا كان حسابك مؤكداً بالفعل، فسجّل الدخول من تطبيق المتجر مباشرة. وإذا لم يكن مؤكداً بعد، فاطلب رابطاً جديداً من القسم التالي.");
+      resendForm.hidden = false;
+      return;
+    }
+    if (!accessToken) {
+      show("⚠️", "لا يوجد رابط تأكيد هنا",
+        "افتح رسالة «أكّد حسابك في متجر يازول+» في بريدك واضغط زر «تأكيد الحساب»، أو اطلب رابطاً جديداً من القسم التالي.");
+      resendForm.hidden = false;
+      return;
+    }
+    try {
+      var res = await fetch(SUPABASE_URL + "/auth/v1/user", {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + accessToken }
+      });
+      if (!res.ok) throw new Error("user " + res.status);
+      var user = await res.json();
+      // نفس نموذج جلسة upload.html/console.html عشان الدخول يفضل شغال في الموقع.
+      if (refreshToken && user && user.id) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify({
+          user_id: user.id,
+          email: user.email || "",
+          access_token: accessToken,
+          refresh_token: refreshToken,
+          expires_at: Date.now() + (parseInt(params.get("expires_in"), 10) || 3600) * 1000
+        }));
+      }
+      cleanUrl();
+      if (type === "recovery") {
+        show("🔑", "عيّن كلمة مرور جديدة", "اكتب كلمة المرور الجديدة تحت واضغط حفظ.");
+        recoveryForm.hidden = false;
+      } else {
+        show("✅", "تم تأكيد حسابك",
+          "حسابك في متجر يازول+ بقى مؤكد" + (user && user.email ? " (" + user.email + ")" : "") +
+          " — سجّل الدخول من تطبيق المتجر بالبريد الإلكتروني وكلمة المرور نفسيهما.");
+      }
+    } catch (e) {
+      cleanUrl();
+      show("⚠️", "رابط التأكيد ما اشتغل",
+        "انتهى هذا الرابط أو استُخدم من قبل. إذا كان حسابك مؤكداً بالفعل، فسجّل الدخول من تطبيق المتجر مباشرة. وإذا لم يكن مؤكداً بعد، فاطلب رابطاً جديداً من القسم التالي.");
+      resendForm.hidden = false;
+    }
+  }
+  run();
+})();
+</script>
+<script src="/assets/store-nav.js?v=1" defer></script></body>
+</html>

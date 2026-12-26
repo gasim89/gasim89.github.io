@@ -3,22 +3,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=https://store.yazolplus.workers.dev/">
-<link rel="canonical" href="https://store.yazolplus.workers.dev/">
-<title>يازول+ | المتجر</title>
+<meta name="description" content="يازول+ — متجر سوداني للتطبيقات والألعاب والكتب من يازول بلس استديو.">
+<script>
+(function () {
+  var s = location.hash + location.search;
+  if (/access_token=|error_code=|error=|type=(signup|recovery|magiclink|invite|email_change)/.test(s)) {
+    location.replace("confirm.html" + location.search + location.hash);
+  }
+})();
+</script>
+<title>يازول+ | المتجر السوداني</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f172a; color: #f8fafc; font-family: system-ui, sans-serif; text-align: center; }
-  main { padding: 2rem; }
-  h1 { color: #fbbf24; margin: 0 0 1rem; }
-  a { color: #fbbf24; }
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#17120d;color:#fff;transition:opacity .45s ease}
+#splash .splash-logo{width:132px;height:132px;border-radius:30px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:splash-pop 1.2s cubic-bezier(.2,1.2,.4,1) both}
+#splash .splash-logo img{width:100%;height:100%;object-fit:cover;display:block}
+#splash .splash-name{font-size:36px;font-weight:900;line-height:1}#splash .splash-name b{color:#e53935}
+#splash .splash-slogan{font-size:15px;font-weight:700;color:#e7dcc8}
+#splash.hide{opacity:0;pointer-events:none}
+@keyframes splash-pop{0%{opacity:0;transform:scale(.55) rotate(-8deg)}55%{opacity:1;transform:scale(1.06) rotate(1deg)}100%{opacity:1;transform:scale(1)}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548008267020034" crossorigin="anonymous"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 </head>
-<body>
-<main>
-  <h1>يازول+</h1>
-  <p>جارٍ تحويلك إلى المتجر الجديد…</p>
-  <p><a href="https://store.yazolplus.workers.dev/">اضغط هنا إذا لم يتم تحويلك تلقائياً</a></p>
+<body class="store-home">
+<div id="splash" aria-hidden="true"><div class="splash-logo"><img src="assets/logo.png" alt="شعار يازول+"></div><div class="splash-name">يازول<b>+</b></div><div class="splash-slogan">تطبيقات وألعاب وكتب سودانية في جيبك</div></div>
+
+<header class="topbar store-topbar">
+  <a class="brand" href="index.html#games"><img class="brand-logo" src="assets/logo.png" alt="شعار يازول بلس استديو"><span>يازول<b>+</b><small>المتجر السوداني</small></span></a>
+  <span class="visits-pill" id="visits-pill" title="زيارات اليوم — اضغط للتفاصيل"><i class="live-dot"></i>👁 <b>…</b><span class="visits-word">زيارة اليوم</span></span>
+  <span class="downloads-pill" data-downloads-total title="مجموع تحميلات تطبيقات المتجر" hidden>⬇ <b>…</b><span class="downloads-word">تحميل</span></span>
+  <a class="upload-link desktop-only" href="upload.html">لوحة المطوّر</a>
+</header>
+
+<main id="top" class="store-main">
+  <section class="store-hero">
+    <div class="hero-copy">
+      <p class="eyebrow">من يازول بلس استديو</p>
+      <h1>محتوى سوداني،<br>يصل إلى هاتفك مباشرة.</h1>
+      <p>تطبيقات وألعاب وكتب من مطوّرين وكتّاب سودانيين، بتحميل مباشر ومراجعة قبل النشر.</p>
+      <div class="hero-actions"><a class="btn-install btn-big" href="#games" data-view-link="games">تصفح الألعاب</a><a class="btn-ghost" href="developer-guide.html">انشر عملك</a></div>
+    </div>
+    <a class="hero-feature" href="/khat-aldahaba">
+      <img src="assets/khat-shot-desert.png" alt="القيادة في الصحراء في لعبة خط الدهابة">
+      <span class="hero-feature-badge">لعبة اليوم</span>
+      <span class="hero-feature-text"><strong>خط الدهابة</strong><small>قيادة وتهريب ذهب في صحراء السودان • 1.3.1 • 127 ميغابايت</small></span>
+    </a>
+  </section>
+
+  <section class="store-stats" id="store-stats" aria-label="أرقام المتجر"></section>
+
+  <section class="discover" id="discover" aria-label="اكتشف في المتجر">
+    <div class="catalog-heading"><div><p class="eyebrow">اكتشف</p><h2>مختارات لك</h2></div></div>
+    <div class="discover-block"><div class="discover-head"><h3>الأكثر تحميلاً</h3><button type="button" class="discover-more" data-discover-sort="trending">عرض الكل</button></div><div class="catalog-row" id="row-top"></div></div>
+    <div class="discover-block"><div class="discover-head"><h3>وصل حديثاً</h3><button type="button" class="discover-more" data-discover-sort="latest">عرض الكل</button></div><div class="catalog-row" id="row-new"></div></div>
+    <div class="discover-block"><div class="discover-head"><h3>عروض مجانية</h3><button type="button" class="discover-more" data-discover-free="1">عرض الكل</button></div><div class="catalog-row" id="row-free"></div></div>
+    <div class="discover-block" id="authors-block" hidden><div class="discover-head"><h3>كتّاب ومطوّرون</h3><a class="discover-more" href="developer-guide.html">انضم إليهم</a></div><div class="author-row" id="author-row"></div></div>
+    <div class="dev-cta">
+      <div><strong>هل لديك تطبيق أو لعبة أو كتاب؟</strong><p>انشر عملك في متجر يازول+ بعد المراجعة، وتابع حالة إصداراتك وتحميلاتها من لوحة المطوّر.</p></div>
+      <a class="btn-install" href="developer-guide.html">ابدأ النشر</a>
+    </div>
+  </section>
+
+  <section class="catalog-shell" aria-label="كتالوج المتجر">
+    <div class="search-wrap">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input type="search" id="search" placeholder="ابحث عن تطبيق أو لعبة أو كتاب…" aria-label="ابحث عن تطبيق أو لعبة أو كتاب">
+      </label>
+    </div>
+    <div class="adv-filters" aria-label="بحث متقدم">
+      <label>النوع<select id="f-kind"><option value="">الكل</option><option value="app">تطبيقات</option><option value="game">ألعاب</option><option value="book">كتب</option></select></label>
+      <label>السعر<select id="f-price"><option value="">الكل</option><option value="free">مجاني</option><option value="paid">مدفوع</option></select></label>
+      <label>الحجم<select id="f-size"><option value="">أي حجم</option><option value="50">أقل من ٥٠ ميغابايت</option><option value="150">أقل من ١٥٠ ميغابايت</option></select></label>
+      <label>الترتيب<select id="f-sort"><option value="latest">الأحدث</option><option value="trending">الأكثر تحميلاً</option><option value="name">الاسم</option><option value="size">الأصغر حجماً</option></select></label>
+      <button type="button" class="btn-outline" id="f-clear">مسح الفلاتر</button>
+    </div>
+    <nav class="sort-tabs" aria-label="ترتيب الكتالوج">
+      <button class="sort-tab active" type="button" data-sort="latest">الأحدث</button>
+      <button class="sort-tab" type="button" data-sort="trending">الأكثر رواجاً</button>
+      <button class="sort-tab" type="button" data-sort="categories">الفئات</button>
+    </nav>
+    <div class="category-chips" id="category-chips" aria-label="فئات المحتوى"></div>
+    <div class="catalog-heading"><div><p class="eyebrow" id="catalog-kicker">أحدث الألعاب</p><h2 id="catalog-title">الألعاب</h2></div><span id="catalog-count"></span></div>
+    <div class="catalog-row" id="catalog-row" aria-label="صف مختارات"></div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+    <div class="empty-state" id="catalog-empty" hidden>لم نجد نتيجة مطابقة — حاول كلمة أخرى أو فئة مختلفة.</div>
+  </section>
+
+  <section class="section suggested-section" id="suggested">
+    <div class="catalog-heading"><div><p class="eyebrow">من الخرطوم</p><h2>جولة في يازول</h2></div></div>
+    <div class="suggest-row">
+      <a class="suggest-card" href="yazol.html"><img src="assets/shot-corinthia.png" alt="فندق كورنثيا على شارع النيل"><span>كورنيش النيل</span></a>
+      <a class="suggest-card" href="yazol.html"><img src="assets/shot-grand-mosque.png" alt="الجامع الكبير"><span>المسجد الكبير</span></a>
+      <a class="suggest-card" href="yazol.html"><img src="assets/shot-tea-stall.png" alt="ست الشاي"><span>ست الشاي</span></a>
+    </div>
+  </section>
+
+  <section class="section about-store" id="about">
+    <p class="eyebrow">هوية يازول+</p>
+    <h2>اللي يقدر يعمل زينا، يعمل — واللي ما يقدر، يتفرج</h2>
+    <p>متجر مستقل من يازول بلس استديو للمحتوى السوداني: نشر للمطوّرين المعتمدين، فحص قبل الاعتماد، وتحميل مباشر دون متاجر وسيطة.</p>
+    <div class="links"><a class="btn-outline" href="https://www.facebook.com/yazooole" target="_blank" rel="noopener">فيسبوك — يازول بلس</a><a class="btn-outline" href="developer-guide.html">دليل النشر</a><a class="btn-outline" href="mailto:xgasim@gmail.com">xgasim@gmail.com</a></div>
+  </section>
 </main>
-<script>window.location.replace("https://store.yazolplus.workers.dev/");</script>
+<footer><p>© يازول+ — يازول بلس استديو</p><nav aria-label="روابط تعريفية"><a href="about.html">من نحن</a> · <a href="contact.html">اتصل بنا</a> · <a href="privacy.html">سياسة الخصوصية</a></nav></footer>
+
+<nav class="bottom-nav" aria-label="تنقل المتجر">
+  <button class="bottom-nav-item" type="button" data-view="apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>التطبيقات</span></button>
+  <button class="bottom-nav-item active" type="button" data-view="games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5Z"/><path d="M7 11v4M5 13h4"/><circle cx="16.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="19" cy="14" r=".8" fill="currentColor"/></svg><span>الألعاب</span></button>
+  <button class="bottom-nav-item" type="button" data-view="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v17.5H7.5A2.5 2.5 0 0 0 5 22Z"/><path d="M5 19.5V4.5M20 19.5H7.5"/></svg><span>الكتب</span></button>
+  <button class="bottom-nav-item" type="button" data-view="favorites"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8.5 3.3C20.5 15 12 20.5 12 20.5Z"/></svg><span>المفضلة</span></button>
+  <a class="bottom-nav-item" href="upload.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>حسابي</span></a>
+</nav>
+
+<div class="store-toast" id="store-toast" role="status" hidden></div>
+<script>
+(function () {
+  var fallback = [
+    {id:'com.gasim.southbelt.rickshaw',kind:'game',title:'ركشة',category:'محاكاة',description:'ركشات سودانية في جنوب الحزام وشرق النيل وأم درمان',icon:'assets/raksha.jpg',href:'/raksha',price_sdg:0,downloads:0,created_at:'2026-12-25',versionName:'1.9',sizeBytes:328231467},
+    {id:'com.mimi.shas',kind:'game',title:'خط الدهابة',category:'محاكاة',description:'قيادة وتهريب ذهب في صحراء السودان',icon:'assets/khat-icon.png',href:'/khat-aldahaba',price_sdg:0,downloads:6217,created_at:'2026-12-20',versionName:'1.3.1',sizeBytes:132899316},
+    {id:'com.yazool.liveboards',kind:'app',title:'نبضي',category:'ترفيه',description:'تطبيق سوداني للتحميل المباشر',icon:'assets/apps-icon.svg',href:'https://github.com/gasim89/gasim89.github.io/releases/download/nabdi-v1.23/nabdi-v123-universal.apk',price_sdg:0,downloads:0,created_at:'2026-12-01',versionName:'1.2.3',sizeBytes:129*1048576}
+  ];
+  var items = fallback.slice();
+  var state = {view:'games',sort:'latest',category:'الكل',query:''};
+  var labels = {apps:'التطبيقات',games:'الألعاب',books:'الكتب'};
+  var singular = {apps:'تطبيق',games:'لعبة',books:'كتاب'};
+  function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fmtSize(bytes){if(!bytes)return '';var mb=bytes/1048576;return (mb>=100?Math.round(mb):mb.toFixed(1).replace('.', '٫'))+' ميغابايت'}
+  function card(item,compact){
+    var price=Number(item.price_sdg)||0;
+    var action=item.kind==='book'?(price?'عرض الكتاب':'قراءة / تحميل'):(price?'عرض السعر':'تثبيت');
+    var meta=[item.category,item.versionName?'الإصدار '+item.versionName:'',fmtSize(item.sizeBytes),price?price.toLocaleString('ar-EG')+' جنيه سوداني':'مجاني'].filter(Boolean).join(' • ');
+    return '<article class="store-card'+(compact?' compact':'')+'"><a class="store-card-main" href="'+esc(item.href)+'"><img class="store-card-icon'+(item.kind==='book'?' book-cover':'')+'" src="'+esc(item.icon||'assets/logo.png')+'" alt="" loading="lazy"><span class="store-card-body"><strong>'+esc(item.title)+'</strong><small>'+esc(item.author||item.description||meta)+'</small><em>'+esc(meta)+'</em></span></a><div class="store-card-foot"><span>⬇ '+Number(item.downloads||0).toLocaleString('ar-EG')+'</span><a class="btn-install" href="'+esc(item.href)+'">'+action+'</a></div></article>';
+  }
+  function filtered(){
+    var q=state.query.trim().toLowerCase();
+    var list=items.filter(function(item){
+      if(!q && item.kind!==state.view)return false;
+      if(state.category!=='الكل' && item.category!==state.category)return false;
+      if(q && (item.title+' '+item.category+' '+(item.author||'')+' '+(item.description||'')).toLowerCase().indexOf(q)===-1)return false;
+      return true;
+    });
+    list.sort(function(a,b){
+      if(state.sort==='trending')return Number(b.downloads||0)-Number(a.downloads||0);
+      if(state.sort==='categories')return String(a.category).localeCompare(String(b.category),'ar')||Number(b.downloads||0)-Number(a.downloads||0);
+      return String(b.created_at||'').localeCompare(String(a.created_at||''));
+    });
+    return list;
+  }
+  function renderCategories(){
+    var cats=['الكل'];
+    items.filter(function(i){return i.kind===state.view}).forEach(function(i){if(i.category&&cats.indexOf(i.category)===-1)cats.push(i.category)});
+    if(cats.indexOf(state.category)===-1)state.category='الكل';
+    document.getElementById('category-chips').innerHTML=cats.map(function(c){return '<button type="button" class="category-chip'+(c===state.category?' active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+    document.querySelectorAll('[data-category]').forEach(function(btn){btn.addEventListener('click',function(){state.category=btn.getAttribute('data-category');render()})});
+  }
+  function render(){
+    renderCategories();
+    var list=filtered();
+    var sortLabel=state.sort==='trending'?'الأكثر رواجاً':state.sort==='categories'?'حسب الفئات':'الأحدث';
+    document.getElementById('catalog-kicker').textContent=state.query?'نتائج البحث':sortLabel+' في '+labels[state.view];
+    document.getElementById('catalog-title').textContent=state.query?'نتائج «'+state.query+'»':labels[state.view];
+    document.getElementById('catalog-count').textContent=list.length.toLocaleString('ar-EG')+' '+singular[state.view];
+    document.getElementById('catalog-row').innerHTML=list.slice(0,10).map(function(i){return card(i,true)}).join('');
+    document.getElementById('catalog-grid').innerHTML=list.map(function(i){return card(i,false)}).join('');
+    document.getElementById('catalog-empty').hidden=list.length!==0;
+    document.getElementById('catalog-row').hidden=list.length===0;
+    document.querySelectorAll('[data-view]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-view')===state.view)});
+    document.querySelectorAll('[data-sort]').forEach(function(el){el.classList.toggle('active',el.getAttribute('data-sort')===state.sort)});
+  }
+  function setView(view,push){
+    if(!labels[view])view='games';
+    state.view=view;state.category='الكل';
+    if(push!==false && location.hash!=='#'+view)history.pushState(null,'','#'+view);
+    render();
+  }
+  document.querySelectorAll('[data-view]').forEach(function(el){el.addEventListener('click',function(){setView(el.getAttribute('data-view'));document.querySelector('.catalog-shell').scrollIntoView({behavior:'smooth',block:'start'})})});
+  document.querySelectorAll('[data-view-link]').forEach(function(el){el.addEventListener('click',function(ev){ev.preventDefault();setView(el.getAttribute('data-view-link'));document.querySelector('.catalog-shell').scrollIntoView({behavior:'smooth'})})});
+  document.querySelectorAll('[data-sort]').forEach(function(el){el.addEventListener('click',function(){state.sort=el.getAttribute('data-sort');render()})});
+  document.getElementById('search').addEventListener('input',function(){state.query=this.value;render()});
+  window.addEventListener('hashchange',function(){setView(location.hash.replace('#',''),false)});
+  setView(location.hash.replace('#','')||'games',false);
+  fetch('https://store.yazolplus.workers.dev/api/catalog').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+    if(d&&Array.isArray(d.items)&&d.items.length){items=d.items.map(function(i){if(i.href&&i.href.charAt(0)==='/'&&i.href!=='/khat-aldahaba')i.href='https://store.yazolplus.workers.dev'+i.href;if(i.icon&&i.icon.charAt(0)==='/')i.icon=i.icon.slice(1);return i});render();}
+  }).catch(function(){render()});
+})();
+</script>
+<script>
+(function () {
+  var splash=document.getElementById('splash'),start=Date.now();
+  function hide(){setTimeout(function(){splash.classList.add('hide');setTimeout(function(){if(splash.parentNode)splash.remove()},500)},Math.max(0,1800-(Date.now()-start)))}
+  if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
+  setTimeout(function(){if(splash.parentNode){splash.classList.add('hide');setTimeout(function(){if(splash.parentNode)splash.remove()},500)}},2600);
+})();
+</script>
+<script src="/assets/visits-counter.js?v=2" defer></script>
+<script src="/assets/downloads-counter.js?v=2" defer></script>
 </body>
 </html>

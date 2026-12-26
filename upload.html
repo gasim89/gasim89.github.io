@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="رفع تطبيق جديد إلى متجر يازول+ — للمطوّرين المعتمدين.">
+<title>رفع تطبيق | يازول+</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548008267020034" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="شعار يازول بلس استديو"> يازول+</a>
+  <a class="upload-link" href="index.html">رجوع للمتجر</a>
+</header>
+
+<main id="top">
+
+  <section class="section" id="login-section">
+    <h2>دخول المطوّر</h2>
+    <p>الرفع من الموقع للمطوّرين المعتمدين فقط — سجّل الدخول بحسابك في المتجر (البريد الإلكتروني وكلمة المرور نفسيهما في التطبيق).</p>
+    <form class="upload-form" id="login-form">
+      <label>البريد
+        <input type="email" id="login-email" required dir="ltr" autocomplete="email">
+      </label>
+      <label>كلمة المرور
+        <input type="password" id="login-password" required autocomplete="current-password">
+      </label>
+      <button class="btn-install btn-big" type="submit">دخول</button>
+    </form>
+    <p class="upload-msg" id="login-msg" hidden></p>
+  </section>
+
+  <section class="section" id="upload-section" hidden>
+    <h2>لوحة المطوّر — إصداراتي</h2>
+    <p>هنا بتشوف تطبيقاتك وكتبك وحالة المراجعة وسبب الرفض وعدد التحميلات.</p>
+    <div id="developer-dashboard" class="dashboard-list"><p>جارٍ تحميل إصداراتك…</p></div>
+    <div class="guide-box"><h3>دليل النشر خطوة بخطوة</h3><ol>
+      <li>اختار نوع النشر: تطبيق أو لعبة أو كتاب.</li>
+      <li>للتطبيق: ارفع ملف APK أو الصق رابطاً مباشراً واضغط «فحص APK»؛ بنقرأ اسم الحزمة والإصدار والكود والحجم والأيقونة تلقائياً متى أمكن.</li>
+      <li>أضف الوصف و8 صور كحد أقصى وفيديو تعريفي اختياري.</li>
+      <li>اكتب السعر بالجنيه السوداني أو اتركه صفراً للمجاني. الشراء غير مفعّل بعد، لذلك يظهر المدفوع بسعره ويبقى زر الشراء مقفلاً.</li>
+      <li>أضف رابط إثبات الملكية وعلّم على إقرار حق التوزيع.</li>
+      <li>يدخل الإرسال حالة «تحت الاختبار» ولا يظهر إلا بعد الفحص وموافقة إدارة المتجر. تابع الحالة من لوحة المطوّر في الأعلى.</li>
+    </ol><p><a href="developer-guide.html">افتح دليل المطوّر الكامل</a></p></div>
+    <h2>نشر جديد</h2>
+    <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;max-width:560px">نوع النشر
+      <select id="publish-kind"><option value="app">تطبيق</option><option value="game">لعبة</option><option value="book">كتاب</option></select>
+    </label>
+    <p id="upload-welcome"></p>
+    <p>يدخل التطبيق الجديد حالة «تحت الاختبار» ويُفحص تلقائياً — ولا يظهر في المتجر إلا بعد الفحص وموافقة إدارة المتجر.</p>
+    <form class="upload-form" id="upload-form">
+      <label>اسم التطبيق
+        <input type="text" id="f-name" required maxlength="100">
+      </label>
+      <label>اسم الحزمة
+        <input type="text" id="f-package" required dir="ltr" placeholder="com.example.app">
+      </label>
+      <div class="upload-row">
+        <label>رقم الإصدار
+          <input type="text" id="f-version-name" required maxlength="30" dir="ltr" placeholder="1.0.0">
+        </label>
+        <label>كود الإصدار
+          <input type="number" id="f-version-code" required min="1" step="1" dir="ltr" placeholder="1">
+        </label>
+      </div>
+      <div class="upload-row">
+        <label>النوع
+          <select id="f-kind">
+            <option value="game">لعبة</option>
+            <option value="app" selected>تطبيق</option>
+          </select>
+        </label>
+        <label>الفئة
+          <select id="f-category"></select>
+        </label>
+      </div>
+      <label>الوصف
+        <textarea id="f-desc" rows="4" required maxlength="2000"></textarea>
+      </label>
+      <label>ما الجديد في هذه النسخة
+        <textarea id="f-whatsnew" rows="2" maxlength="1000"></textarea>
+      </label>
+      <label>رابط APK خارجي (اختياري — مثل GitHub؛ إذا كتبته فلن يُرفع الملف إلى التخزين وسيبدأ التنزيل من الرابط، وهذا يتجاوز حد التخزين البالغ 50 ميغابايت)
+        <input type="url" id="f-apk-url" dir="ltr" placeholder="https://github.com/.../app.apk">
+      </label>
+      <label>ملف التطبيق (اختياري لو في رابط خارجي تم فحصه — أقصى حجم 150 ميغابايت؛ اختيار الملف بيقرأ بياناته تلقائياً)
+        <input type="file" id="f-apk" accept=".apk">
+      </label>
+      <p><button class="btn-outline" type="button" id="inspect-apk-btn">فحص APK وقراءة بياناته</button></p>
+      <p id="apk-inspect-status" class="field-help" hidden></p>
+      <label>الأيقونة (اختيارية — الحد الأقصى 5 ميغابايت؛ إذا لم تخترها فسنحاول استخراجها من ملف APK)
+        <input type="file" id="f-icon" accept="image/*">
+      </label>
+      <label>لقطات من التطبيق (اختيارية — حتى 8 صور، والحد الأقصى لكل صورة 5 ميغابايت)
+        <input type="file" id="f-shots" accept="image/*" multiple>
+      </label>
+      <div class="upload-row">
+        <label>السعر بالجنيه السوداني (0 = مجاني)
+          <input type="number" id="f-price" min="0" step="1" value="0">
+          <span class="field-help">الشراء داخل المتجر غير مفعّل بعد؛ يظهر السعر ويبقى زر الشراء مقفلاً حتى تتوفر وسيلة دفع وسحب عملية.</span>
+        </label>
+      </div>
+      <label>رابط فيديو تعريفي (اختياري — YouTube أو Vimeo أو MP4/WebM)
+        <input type="url" id="f-video-url" dir="ltr" placeholder="https://www.youtube.com/watch?v=...">
+      </label>
+      <label>أو ارفع فيديو تعريفي (اختياري — MP4/WebM، أقصى حجم 50 ميغابايت)
+        <input type="file" id="f-video-file" accept="video/mp4,video/webm">
+      </label>
+      <label>رابط إثبات الملكية
+        <input type="url" id="f-ownership-url" required dir="ltr" placeholder="https://example.com/app">
+        <span class="field-help">رابط صفحة رسمية أو حساب مطوّر أو مستودع يوضح إن التطبيق حقك.</span>
+      </label>
+      <label class="check-label"><input type="checkbox" id="f-declaration" required><span>أقرّ بأن لدي حق نشر هذا التطبيق وتوزيعه في متجر يازول+، وأن البيانات والروابط صحيحة.</span></label>
+      <button class="btn-install btn-big" type="submit" id="submit-btn">رفع التطبيق</button>
+    </form>
+    <form class="upload-form" id="book-form" hidden>
+      <label>عنوان الكتاب<input type="text" id="b-title" required maxlength="120"></label>
+      <label>المؤلف<input type="text" id="b-author" required maxlength="120"></label>
+      <div class="upload-row"><label>الفئة<select id="b-category"><option>روايات وقصص</option><option>شعر وأدب</option><option>تاريخ وتراث</option><option>تعليم</option><option>دين</option><option>أطفال</option><option>كتب أخرى</option></select></label>
+      <label>السعر بالجنيه السوداني (0 = مجاني)<input type="number" id="b-price" min="0" step="1" value="0"></label></div>
+      <label>الوصف<textarea id="b-desc" rows="4" required maxlength="2000"></textarea></label>
+      <label>غلاف الكتاب (اختياري — أقصى حجم 5 ميغابايت)<input type="file" id="b-cover" accept="image/*"></label>
+      <label>ملف الكتاب PDF/EPUB (اختياري لو في رابط — أقصى حجم 50 ميغابايت)<input type="file" id="b-file" accept=".pdf,.epub,application/pdf,application/epub+zip"></label>
+      <label>رابط ملف الكتاب المباشر (اختياري لو رفعت الملف)<input type="url" id="b-file-url" dir="ltr" placeholder="https://example.com/book.pdf"></label>
+      <label>رابط إثبات الملكية<input type="url" id="b-ownership-url" required dir="ltr" placeholder="https://example.com/book"></label>
+      <label class="check-label"><input type="checkbox" id="b-declaration" required><span>أقرّ بأن لدي حق نشر هذا الكتاب وتوزيعه في متجر يازول+.</span></label>
+      <button class="btn-install btn-big" type="submit" id="book-submit-btn">إرسال الكتاب للمراجعة</button>
+    </form>
+    <progress id="upload-progress" max="100" value="0" hidden></progress>
+    <p id="upload-status" hidden></p>
+    <p class="upload-msg" id="upload-msg" hidden></p>
+    <p><button class="btn-outline" type="button" id="logout-btn">تسجيل الخروج</button></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© يازول+ — يازول بلس استديو</p>
+</footer>
+
+<script src="assets/apk-parser.js"></script>
+<script>
+(function () {
+  // نفس مفاتيح وروابط المشروع المستعملة في worker.js والتطبيق — المفتاح
+  // العام بس (anon)؛ ما في أي مفتاح سري في صفحة الموقع.
+  var SUPABASE_URL = "https://qfxeuklgvryvapdlchsw.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmeGV1a2xndnJ5dmFwZGxjaHN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjE1NDgsImV4cCI6MjExMjIzNzU0OH0.2RPTTUE6wsuWRdnu9-NFBTF6o5_wG0G951DBX4VRi44"; // يُستبدل وقت النشر بمفتاح anon الحقيقي من Supabase CLI — لا يُكتب هنا أبداً
+  var SESSION_KEY = "yazolplus_session";
+  // حد الخطة المجانية للملف الواحد في التخزين (التطبيق بيسمح بـ 500 ميغابايت
+  // من التلفون، بس الملف فوق 50 ميغابايت بيرفضه السيرفر — فالموقع بيرفضه
+  // من الأول برسالة واضحة بدل ما يرفع ويتفاجأ بالرفض).
+  var MAX_APK_BYTES = 150 * 1024 * 1024;
+  var MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+  var MAX_IMAGES = 8;
+  // فئات المتجر — نفس قوائم التطبيق (Categories.kt): النوع بيحدد الفئة.
+  var GAME_GENRES = ["أكشن", "سباق", "محاكاة", "رياضة", "ألغاز", "مغامرات", "استراتيجية", "ألعاب أخرى"];
+  var APP_CATEGORIES = ["تواصل", "أدوات", "تعليم", "ترفيه", "صحة", "مال", "تطبيقات أخرى"];
+
+  var loginSection = document.getElementById("login-section");
+  var uploadSection = document.getElementById("upload-section");
+  var loginMsg = document.getElementById("login-msg");
+  var uploadMsg = document.getElementById("upload-msg");
+  var uploadStatus = document.getElementById("upload-status");
+  var uploadProgress = document.getElementById("upload-progress");
+  var submitBtn = document.getElementById("submit-btn");
+  var kindSelect = document.getElementById("f-kind");
+  var categorySelect = document.getElementById("f-category");
+  var inspectedApk = null, inspectedIconFile = null, currentSession = null;
+
+  function showMsg(el, text, ok) {
+    el.hidden = !text;
+    el.textContent = text || "";
+    el.classList.toggle("msg-ok", !!ok);
+    el.classList.toggle("msg-err", !ok && !!text);
+  }
+
+  function setStatus(text, pct) {
+    uploadStatus.hidden = !text;
+    uploadStatus.textContent = text || "";
+    uploadProgress.hidden = pct == null;
+    if (pct != null) uploadProgress.value = pct;
+  }
+
+  // --- الجلسة (نفس نموذج التطبيق: AuthRepository — توكنات في التخزين
+  // المحلي، وتجديد عند الانتهاء، والمسح بس لما السيرفر يرفض الـ refresh
+  // صراحة) ---
+  function loadSession() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (s && s.access_token && s.user_id) return s;
+    } catch (e) { /* جلسة تالفة — بتتجاهل */ }
+    return null;
+  }
+  function saveSession(s) { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+  function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+  function parseSession(json) {
+    if (!json || !json.access_token || !json.refresh_token || !json.user) return null;
+    return {
+      user_id: json.user.id,
+      email: json.user.email || "",
+      access_token: json.access_token,
+      refresh_token: json.refresh_token,
+      expires_at: Date.now() + (json.expires_in || 3600) * 1000
+    };
+  }
+
+  function isInvalidRefresh(code, text) {
+    if (code !== 400 && code !== 401) return false;
+    return /invalid_grant|invalid refresh token|refresh_token_expired|refresh token not found/i.test(text || "");
+  }
+
+  async function refreshSession(session) {
+    var res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: session.refresh_token })
+    });
+    var text = await res.text();
+    if (!res.ok) {
+      if (isInvalidRefresh(res.status, text)) {
+        clearSession();
+        throw new Error("expired");
+      }
+      throw new Error("refresh-failed");
+    }
+    var fresh = parseSession(JSON.parse(text));
+    if (!fresh) throw new Error("refresh-failed");
+    saveSession(fresh);
+    return fresh;
+  }
+
+  async function validSession() {
+    var session = loadSession();
+    if (!session) return null;
+    if (Date.now() < session.expires_at - 60000) return session;
+    try {
+      return await refreshSession(session);
+    } catch (e) {
+      if (e.message === "expired") return null;
+      return session; // فشل عابر — رجّع الجلسة المحفوظة زي ما هي
+    }
+  }
+
+  function authHeaders(session) {
+    return { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + session.access_token };
+  }
+
+  // --- الدخول ودور المطوّر (نفس بوابة التطبيق: developer/admin بس) ---
+  async function fetchRole(session) {
+    var res = await fetch(
+      SUPABASE_URL + "/rest/v1/profiles?select=display_name,role&id=eq." + encodeURIComponent(session.user_id),
+      { headers: authHeaders(session) }
+    );
+    if (!res.ok) return null;
+    var rows = await res.json();
+    return rows.length ? rows[0] : null;
+  }
+
+  function friendlyAuthError(text) {
+    if (/Invalid login credentials/i.test(text)) return "البريد الإلكتروني أو كلمة المرور غير صحيحة — راجعهما وحاول مرة أخرى";
+    if (/Email not confirmed/i.test(text)) return "لم يُؤكّد الحساب بعد — أكّد بريدك من الرسالة التي وصلتك أولاً";
+    if (/User already registered/i.test(text)) return "هذا البريد مسجّل بالفعل — سجّل الدخول به مباشرة";
+    if (/Password should be at least 6 characters/i.test(text)) return "يجب أن تكون كلمة المرور 6 حروف على الأقل";
+    if (/rate limit/i.test(text)) return "محاولات كثيرة في وقت قصير — انتظر قليلاً وحاول مرة أخرى";
+    return "فشل تسجيل الدخول — راجع بياناتك وحاول مرة أخرى";
+  }
+
+  document.getElementById("login-form").addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    showMsg(loginMsg, "");
+    var email = document.getElementById("login-email").value.trim();
+    var password = document.getElementById("login-password").value;
+    try {
+      var res = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: password })
+      });
+      var text = await res.text();
+      if (!res.ok) {
+        showMsg(loginMsg, friendlyAuthError(text), false);
+        return;
+      }
+      var session = parseSession(JSON.parse(text));
+      if (!session) {
+        showMsg(loginMsg, "فشل تسجيل الدخول — راجع بياناتك وحاول مرة أخرى", false);
+        return;
+      }
+      saveSession(session);
+      await enterUpload(session);
+    } catch (e) {
+      showMsg(loginMsg, "لا يوجد اتصال بالخادم — تحقق من الإنترنت وحاول مرة أخرى", false);
+    }
+  });
+
+  async function enterUpload(session) {
+    showMsg(loginMsg, "");
+    var profile;
+    try {
+      profile = await fetchRole(session);
+    } catch (e) {
+      showMsg(loginMsg, "لا يوجد اتصال بالخادم — تحقق من الإنترنت وحاول مرة أخرى", false);
+      return;
+    }
+    if (!profile || (profile.role !== "developer" && profile.role !== "admin")) {
+      showMsg(loginMsg, "هذا الحساب ليس مطوّراً معتمداً — اطلب حالة مطوّر من إدارة المتجر أولاً", false);
+      return;
+    }
+    document.getElementById("upload-welcome").textContent =
+      "أهلاً بيك، " + (profile.display_name || session.email) + " — الرفع من هنا زي الرفع من التطبيق بالظبط.";
+    currentSession = session;
+    loginSection.hidden = true;
+    uploadSection.hidden = false;
+    loadDashboard(session);
+  }
+
+  document.getElementById("logout-btn").addEventListener("click", function () {
+    var session = loadSession();
+    if (session) {
+      fetch(SUPABASE_URL + "/auth/v1/logout", {
+        method: "POST",
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+        body: "{}"
+      }).catch(function () { /* الخروج المحلي بيكفي */ });
+    }
+    clearSession();
+    uploadSection.hidden = true;
+    loginSection.hidden = false;
+    showMsg(loginMsg, "");
+  });
+
+
+  function escHtml(v){return String(v||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  async function loadDashboard(session){
+    var box=document.getElementById("developer-dashboard"); if(!box) return;
+    try{
+      var appRes=await fetch(SUPABASE_URL+"/rest/v1/apps?select=id,name,packageName,versionName,versionCode,status,rejection_reason,download_count,created_at&developer_id=eq."+encodeURIComponent(session.user_id)+"&order=created_at.desc",{headers:authHeaders(session)});
+      var apps=appRes.ok?await appRes.json():[];
+      var extraRes=await fetch("https://store.yazolplus.workers.dev/api/developer/items",{headers:{Authorization:"Bearer "+session.access_token}});
+      var extra=extraRes.ok?await extraRes.json():{meta:[],books:[]};
+      var metaByPkg={}; (extra.meta||[]).forEach(function(m){metaByPkg[m.packageName]=m});
+      var ST={approved:"منشور",testing:"تحت الاختبار",pending_review:"قيد المراجعة",rejected:"مرفوض"};
+      var html="";
+      apps.forEach(function(a){var m=metaByPkg[a.packageName]||{};html+='<article class="dashboard-card"><h3>'+escHtml(a.name)+' <span class="status-pill">'+escHtml(ST[a.status]||a.status)+'</span></h3><p>'+escHtml(a.packageName)+' • الإصدار '+escHtml(a.versionName)+' ('+escHtml(a.versionCode)+') • '+(Number(m.price_sdg)?Number(m.price_sdg).toLocaleString("ar-EG")+" جنيه سوداني":"مجاني")+' • '+Number(a.download_count||0).toLocaleString("ar-EG")+' تحميل</p>'+(a.rejection_reason?'<p>سبب الرفض: '+escHtml(a.rejection_reason)+'</p>':'')+'<p>لتحديثه ارفع نسخة جديدة بنفس اسم الحزمة.</p></article>'});
+      (extra.books||[]).forEach(function(b){html+='<article class="dashboard-card"><h3>'+escHtml(b.title)+' <span class="status-pill">'+escHtml(ST[b.status]||b.status)+'</span></h3><p>كتاب • '+escHtml(b.author)+' • '+(Number(b.price_sdg)?Number(b.price_sdg).toLocaleString("ar-EG")+" جنيه سوداني":"مجاني")+' • '+Number(b.download_count||0).toLocaleString("ar-EG")+' تحميل</p>'+(b.rejection_reason?'<p>سبب الرفض: '+escHtml(b.rejection_reason)+'</p>':'')+'</article>'});
+      box.innerHTML=html||'<div class="empty-state">لا توجد لديك إصدارات بعد — انشر أول تطبيق أو كتاب من القسم التالي.</div>';
+    }catch(e){box.innerHTML='<div class="empty-state">تعذّر تحميل إصداراتك الآن — حدّث الصفحة بعد قليل.</div>'}
+  }
+  function setInspectStatus(text){var el=document.getElementById("apk-inspect-status");el.hidden=!text;el.textContent=text||""}
+  async function applyInspected(info,source){
+    inspectedApk=Object.assign({},info,{source:source});
+    if(info.packageName)document.getElementById("f-package").value=info.packageName;
+    if(info.versionName)document.getElementById("f-version-name").value=info.versionName;
+    if(info.versionCode)document.getElementById("f-version-code").value=info.versionCode;
+    if(info.label&&!document.getElementById("f-name").value.trim())document.getElementById("f-name").value=info.label;
+    inspectedIconFile=null;
+    if(info.iconDataUrl){try{var blob=await(await fetch(info.iconDataUrl)).blob();inspectedIconFile=new File([blob],"icon."+(blob.type==="image/webp"?"webp":blob.type==="image/jpeg"?"jpg":"png"),{type:blob.type||"image/png"})}catch(e){}}
+    setInspectStatus("اتقرت بيانات APK: "+info.packageName+" • الإصدار "+(info.versionName||"—")+" ("+info.versionCode+") • "+(info.sizeBytes?(info.sizeBytes/1048576).toFixed(1)+" ميغابايت":"الحجم غير معروف")+(inspectedIconFile?" • الأيقونة اتاخدت من الملف":""));
+  }
+  async function inspectApkFile(file){
+    var tailLen=Math.min(262144,file.size),tail=new Uint8Array(await file.slice(file.size-tailLen).arrayBuffer());
+    var eocd=YazolApk.findEocd(tail,file.size-tailLen);
+    var cd=new Uint8Array(await file.slice(eocd.cdOffset,eocd.cdOffset+eocd.cdSize).arrayBuffer());
+    var entries=YazolApk.parseCentralDirectory(cd),manifest=entries.find(function(e){return e.name==="AndroidManifest.xml"});
+    if(!manifest)throw new Error("manifest missing");
+    var local=new Uint8Array(await file.slice(manifest.localOffset,manifest.localOffset+30+65536+manifest.compressedSize).arrayBuffer());
+    var info=YazolApk.parseAxml(await YazolApk.inflateEntry(manifest,local));info.sizeBytes=file.size;
+    var icon=YazolApk.pickIconEntry(entries);
+    if(icon){try{var il=new Uint8Array(await file.slice(icon.localOffset,icon.localOffset+30+65536+icon.compressedSize).arrayBuffer());var raw=await YazolApk.inflateEntry(icon,il);var mime=/\.webp$/i.test(icon.name)?"image/webp":/\.jpe?g$/i.test(icon.name)?"image/jpeg":"image/png";info.iconDataUrl=URL.createObjectURL(new Blob([raw],{type:mime}))}catch(e){}}
+    return info;
+  }
+  async function runApkInspect(){
+    var file=document.getElementById("f-apk").files[0],url=document.getElementById("f-apk-url").value.trim();
+    setInspectStatus("جارٍ فحص APK…");
+    try{
+      if(file){await applyInspected(await inspectApkFile(file),"file");return;}
+      if(!url)throw new Error("اختار ملف APK أو اكتب رابطاً مباشراً أول");
+      var session=await validSession();if(!session)throw new Error("انتهت جلستك — سجّل الدخول مرة أخرى");
+      var res=await fetch("https://store.yazolplus.workers.dev/api/apk-inspect",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({url:url})});
+      var data=await res.json().catch(function(){return{}});
+      if(!res.ok)throw new Error(data.error||"تعذر فحص رابط APK");
+      data.sourceUrl=url;await applyInspected(data,"url");
+    }catch(e){inspectedApk=null;setInspectStatus(e.message||"تعذر قراءة APK — راجع الملف أو الرابط");throw e;}
+  }
+  document.getElementById("inspect-apk-btn").addEventListener("click",function(){runApkInspect().catch(function(){})});
+  document.getElementById("f-apk").addEventListener("change",function(){if(this.files[0])runApkInspect().catch(function(){})});
+  document.getElementById("publish-kind").addEventListener("change",function(){
+    var book=this.value==="book";
+    document.getElementById("upload-form").hidden=book;
+    document.getElementById("book-form").hidden=!book;
+    if(!book){kindSelect.value=this.value;fillCategories();}
+  });
+
+  // --- الفئات حسب النوع (زي التطبيق: اللعبة أنواعها، والتطبيق فئاته) ---
+  function fillCategories() {
+    var items = kindSelect.value === "game" ? GAME_GENRES : APP_CATEGORIES;
+    categorySelect.innerHTML = "";
+    items.forEach(function (c) {
+      var opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      categorySelect.appendChild(opt);
+    });
+  }
+  kindSelect.addEventListener("change", fillCategories);
+  fillCategories();
+
+  // --- الرفع (نفس خطوات UploadActivity.kt بالترتيب) ---
+  function extForMime(mime) {
+    if (mime === "image/jpeg") return "jpg";
+    if (mime === "image/webp") return "webp";
+    return "png";
+  }
+
+  async function sha256Hex(file) {
+    var buf = await file.arrayBuffer();
+    var digest = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(digest)).map(function (b) {
+      return b.toString(16).padStart(2, "0");
+    }).join("");
+  }
+
+  // الرفع إلى Supabase Storage مباشرة (1.5.3 — الرجوع إلى Supabase):
+  // POST /storage/v1/object/<bucket>/<path>، والرد {Key} (بلا url) —
+  // الرابط العام يُبنى من Key: /storage/v1/object/public/<Key>.
+  // (مسار Cloudflare القديم كان يرد {Key, url} برابط GitHub — يُقبل data.url
+  // كتوافق رجعي فقط لو رجع به الرد.) المتصفح بيبعت Content-Length براه (File bodies).
+  async function uploadStorage(session, bucket, path, file, contentType, upsert) {
+    var headers = authHeaders(session);
+    headers["Content-Type"] = contentType;
+    if (upsert) headers["x-upsert"] = "true";
+    var res = await fetch(
+      SUPABASE_URL + "/storage/v1/object/" + bucket + "/" + path,
+      { method: "POST", headers: headers, body: file }
+    );
+    if (!res.ok) {
+      var errText = await res.text().catch(function () { return ""; });
+      throw new Error("upload:" + res.status + " " + errText.slice(0, 200));
+    }
+    var data = await res.json().catch(function () { return null; });
+    if (!data) throw new Error("upload:bad-response");
+    if (data.url) return data.url; // توافق رجعي مع رد Cloudflare القديم
+    if (data.Key) return SUPABASE_URL + "/storage/v1/object/public/" + data.Key;
+    throw new Error("upload:bad-response");
+  }
+
+  async function invokeReview(session, appId) {
+    try {
+      var res = await fetch(SUPABASE_URL + "/functions/v1/review-app", {
+        method: "POST",
+        headers: Object.assign(authHeaders(session), { "Content-Type": "application/json" }),
+        body: JSON.stringify({ app_id: appId })
+      });
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  document.getElementById("upload-form").addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    showMsg(uploadMsg, "");
+    setStatus("", null);
+
+    var session = await validSession();
+    if (!session) {
+      showMsg(uploadMsg, "انتهت جلستك — سجّل الدخول مرة أخرى", false);
+      uploadSection.hidden = true;
+      loginSection.hidden = false;
+      return;
+    }
+
+    var name = document.getElementById("f-name").value.trim();
+    var pkg = document.getElementById("f-package").value.trim();
+    var versionName = document.getElementById("f-version-name").value.trim();
+    var versionCode = parseInt(document.getElementById("f-version-code").value, 10);
+    var category = categorySelect.value;
+    var description = document.getElementById("f-desc").value.trim();
+    var whatsNew = document.getElementById("f-whatsnew").value.trim();
+    var apkFile = document.getElementById("f-apk").files[0];
+    var externalApkUrl = document.getElementById("f-apk-url").value.trim();
+    var iconFile = document.getElementById("f-icon").files[0] || inspectedIconFile || null;
+    var price = parseInt(document.getElementById("f-price").value || "0", 10);
+    var videoUrl = document.getElementById("f-video-url").value.trim();
+    var videoFile = document.getElementById("f-video-file").files[0] || null;
+    var ownershipUrl = document.getElementById("f-ownership-url").value.trim();
+    var declaration = document.getElementById("f-declaration").checked;
+    var shotFiles = Array.from(document.getElementById("f-shots").files).slice(0, MAX_IMAGES);
+
+    if (!name) { showMsg(uploadMsg, "اكتب اسم التطبيق أول", false); return; }
+    if (!/^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$/.test(pkg)) {
+      showMsg(uploadMsg, "اسم الحزمة ما سليم — مثال: com.example.app", false);
+      return;
+    }
+    if (!versionName || !Number.isInteger(versionCode) || versionCode <= 0) {
+      showMsg(uploadMsg, "اكتب رقم الإصدار وكود الإصدار (رقم صحيح أكبر من صفر)", false);
+      return;
+    }
+    if (!apkFile && !externalApkUrl) { showMsg(uploadMsg, "اختار ملف APK أو اكتب رابطاً مباشراً", false); return; }
+    if (!apkFile && (!inspectedApk || inspectedApk.sourceUrl !== externalApkUrl)) {
+      try { await runApkInspect(); } catch (e) { showMsg(uploadMsg, e.message || "يجب أن ينجح فحص رابط APK قبل النشر بالرابط فقط", false); return; }
+    }
+    if (!Number.isInteger(price) || price < 0) { showMsg(uploadMsg, "يجب أن يكون السعر صفراً أو رقماً صحيحاً موجباً", false); return; }
+    if (videoUrl && !/^https:\/\/[^\s]+$/i.test(videoUrl)) { showMsg(uploadMsg, "يجب أن يبدأ رابط الفيديو بـ https", false); return; }
+    if (videoFile && videoFile.size > 50 * 1024 * 1024) { showMsg(uploadMsg, "الفيديو أكبر من 50 ميغابايت", false); return; }
+    if (!/^https:\/\/[^\s]+$/i.test(ownershipUrl) || !declaration) { showMsg(uploadMsg, "رابط إثبات الملكية والإقرار مطلوبان", false); return; }
+    if (externalApkUrl && !/^https:\/\/[^\s]+\.apk(\?.*)?$/i.test(externalApkUrl)) {
+      showMsg(uploadMsg, "رابط APK الخارجي غير صحيح — يجب أن يبدأ بـ https وينتهي بـ .apk", false);
+      return;
+    }
+    if (apkFile && apkFile.size > MAX_APK_BYTES) {
+      showMsg(uploadMsg, "ملف التطبيق أكبر من 150 ميغابايت — الحد الأقصى للرفع من الموقع 150 ميغابايت", false);
+      return;
+    }
+    if (iconFile && iconFile.size > MAX_IMAGE_BYTES) {
+      showMsg(uploadMsg, "الأيقونة أكبر من 5 ميغابايت — اختار صورة أصغر", false);
+      return;
+    }
+    for (var i = 0; i < shotFiles.length; i++) {
+      if (shotFiles[i].size > MAX_IMAGE_BYTES) {
+        showMsg(uploadMsg, "في لقطة أكبر من 5 ميغابايت — اختار صور أصغر", false);
+        return;
+      }
+    }
+
+    submitBtn.disabled = true;
+    try {
+      // 1) البصمة — زي Verifier().sha256 في التطبيق
+      setStatus(apkFile ? "جارٍ حساب بصمة الملف…" : "جارٍ تجهيز رابط APK المفحوص…", 5);
+      var sha = apkFile ? await sha256Hex(apkFile) : "";
+      var apkSize = apkFile ? apkFile.size : Number(inspectedApk && inspectedApk.sizeBytes || 0);
+      if (!apkSize) throw new Error("apk-size-unknown");
+
+      // 2) رابط التطبيق — لو في رابط خارجي (GitHub زي لعبة الباص) بنستعمله
+      // مباشرة وما بنرفع الملف للتخزين (حد الملف الواحد في الخطة المجانية
+      // 50 ميغابايت بيرفض الملفات الكبيرة). غير كده بنرفع للتخزين:
+      // apks/<الحزمة>/<كود الإصدار>.apk (نفس مسار التطبيق)
+      var apkUrl;
+      if (externalApkUrl) {
+        setStatus("جارٍ استعمال رابط APK الخارجي…", 15);
+        apkUrl = externalApkUrl;
+      } else {
+        setStatus("جارٍ رفع ملف التطبيق…", 15);
+        apkUrl = await uploadStorage(
+          session, "apks", "apks/" + pkg + "/" + versionCode + ".apk",
+          apkFile, "application/vnd.android.package-archive", false
+        );
+      }
+
+      // 3) الأيقونة — app-images/<الحزمة>/icon-<كود الإصدار>.<امتداد>
+      var iconUrl = "";
+      if (iconFile) {
+        setStatus("جارٍ رفع الأيقونة…", 70);
+        iconUrl = await uploadStorage(
+          session, "app-images",
+          "app-images/" + pkg + "/icon-" + versionCode + "." + extForMime(iconFile.type),
+          iconFile, iconFile.type || "image/png", true
+        );
+      }
+
+      // 4) اللقطات — app-images/<الحزمة>/shot-<كود الإصدار>-<رقم>.<امتداد>
+      var imageUrls = [];
+      for (var j = 0; j < shotFiles.length; j++) {
+        setStatus("جارٍ رفع اللقطات…", 75 + j * 2);
+        imageUrls.push(await uploadStorage(
+          session, "app-images",
+          "app-images/" + pkg + "/shot-" + versionCode + "-" + j + "." + extForMime(shotFiles[j].type),
+          shotFiles[j], shotFiles[j].type || "image/png", true
+        ));
+      }
+
+      if (videoFile) {
+        setStatus("جارٍ رفع الفيديو التعريفي…", 88);
+        videoUrl = await uploadStorage(session, "app-images", "app-images/" + pkg + "/promo-" + versionCode + (videoFile.type === "video/webm" ? ".webm" : ".mp4"), videoFile, videoFile.type || "video/mp4", true);
+      }
+
+      // 5) إدخال الصف — الحالة testing (زي insertApp في التطبيق)
+      setStatus("جارٍ حفظ بيانات التطبيق…", 90);
+      var res = await fetch(SUPABASE_URL + "/rest/v1/apps", {
+        method: "POST",
+        headers: Object.assign(authHeaders(session), {
+          "Content-Type": "application/json",
+          Prefer: "return=representation"
+        }),
+        body: JSON.stringify({
+          name: name,
+          packageName: pkg,
+          versionName: versionName,
+          versionCode: versionCode,
+          sizeBytes: apkSize,
+          iconUrl: iconUrl,
+          description: description,
+          apkUrl: apkUrl,
+          sha256: sha,
+          category: category,
+          images: imageUrls,
+          whats_new: whatsNew,
+          developer_id: session.user_id,
+          status: "testing"
+        })
+      });
+      if (!res.ok && res.status === 409) {
+        // الحزمة موجودة — تحديث نفس الصف بنسخة جديدة (v88+)
+        setStatus("جارٍ تحديث النسخة الموجودة…", 92);
+        var patch = {
+          name: name,
+          versionName: versionName,
+          versionCode: versionCode,
+          sizeBytes: apkSize,
+          description: description,
+          apkUrl: apkUrl,
+          sha256: sha,
+          category: category,
+          whats_new: whatsNew,
+          status: "testing",
+          rejection_reason: null
+        };
+        if (iconUrl) patch.iconUrl = iconUrl;
+        if (imageUrls.length) patch.images = imageUrls;
+        res = await fetch(SUPABASE_URL + "/rest/v1/apps?packageName=eq." + encodeURIComponent(pkg), {
+          method: "PATCH",
+          headers: Object.assign(authHeaders(session), {
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+          }),
+          body: JSON.stringify(patch)
+        });
+      }
+      if (!res.ok) {
+        showMsg(uploadMsg, "فشل حفظ بيانات التطبيق — حاول مرة أخرى", false);
+        setStatus("", null);
+        submitBtn.disabled = false;
+        return;
+      }
+      var rows = await res.json();
+      var appId = rows && rows[0] && rows[0].id;
+
+      // 6) الفحص الآلي — فشله ما بيوقف الرفع (زي التطبيق: صاحب المتجر
+      // بيقدر يشغّل الفحص من الكونسول)
+      setStatus("جارٍ تشغيل الفحص…", 95);
+      var reviewed = appId ? await invokeReview(session, appId) : false;
+      var metaRes = await fetch("https://store.yazolplus.workers.dev/api/developer/meta", { method: "POST", headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ packageName: pkg, kind: kindSelect.value, price_sdg: price, video_url: videoUrl, ownership_url: ownershipUrl, declaration: declaration }) });
+      if (!metaRes.ok) throw new Error("meta-save-failed");
+      setStatus("", null);
+      document.getElementById("upload-form").reset();
+      inspectedApk = null; inspectedIconFile = null; setInspectStatus("");
+      fillCategories(); loadDashboard(session);
+      if (reviewed) {
+        showMsg(uploadMsg, "تم الرفع — دخل التطبيق حالة «تحت الاختبار» والفحص جارٍ، وسيظهر في المتجر بعد موافقة إدارة المتجر.", true);
+      } else {
+        showMsg(uploadMsg, "تم الرفع — دخل التطبيق حالة «تحت الاختبار»، لكن الفحص لم يبدأ الآن؛ يمكن لإدارة المتجر تشغيله من لوحة الإدارة.", true);
+      }
+    } catch (e) {
+      setStatus("", null);
+      var msg = "فشل الرفع — تحقق من الإنترنت وحاول مرة أخرى";
+      if (e && String(e.message || "").indexOf("upload:") === 0) {
+        msg = "فشل رفع الملف إلى الخادم — راجع حجم الملف وحاول مرة أخرى";
+      }
+      showMsg(uploadMsg, msg, false);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+
+  document.getElementById("book-form").addEventListener("submit", async function(ev){
+    ev.preventDefault(); showMsg(uploadMsg,""); setStatus("",null);
+    var session=await validSession(); if(!session){showMsg(uploadMsg,"انتهت جلستك — سجّل الدخول مرة أخرى",false);return;}
+    var btn=document.getElementById("book-submit-btn"); btn.disabled=true;
+    try{
+      var coverFile=document.getElementById("b-cover").files[0]||null;
+      var bookFile=document.getElementById("b-file").files[0]||null;
+      var fileUrl=document.getElementById("b-file-url").value.trim();
+      if(coverFile&&coverFile.size>MAX_IMAGE_BYTES)throw new Error("غلاف الكتاب أكبر من 5 ميغابايت");
+      if(bookFile&&bookFile.size>50*1024*1024)throw new Error("ملف الكتاب أكبر من 50 ميغابايت");
+      if(!bookFile&&!fileUrl)throw new Error("ارفع ملف الكتاب أو اكتب رابطاً مباشراً");
+      var stamp=Date.now();
+      var coverUrl="";
+      if(coverFile){setStatus("جارٍ رفع غلاف الكتاب…",30);coverUrl=await uploadStorage(session,"app-images","app-images/books/cover-"+stamp+"."+extForMime(coverFile.type),coverFile,coverFile.type||"image/png",true);}
+      if(bookFile){setStatus("جارٍ رفع ملف الكتاب…",60);var ext=/\.epub$/i.test(bookFile.name)?"epub":"pdf";fileUrl=await uploadStorage(session,"app-images","app-images/books/book-"+stamp+"."+ext,bookFile,bookFile.type||(ext==="epub"?"application/epub+zip":"application/pdf"),true);}
+      setStatus("جارٍ إرسال الكتاب للمراجعة…",90);
+      var res=await fetch("https://store.yazolplus.workers.dev/api/developer/books",{method:"POST",headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},body:JSON.stringify({title:document.getElementById("b-title").value.trim(),author:document.getElementById("b-author").value.trim(),category:document.getElementById("b-category").value,description:document.getElementById("b-desc").value.trim(),price_sdg:parseInt(document.getElementById("b-price").value||"0",10),cover_url:coverUrl,file_url:fileUrl,ownership_url:document.getElementById("b-ownership-url").value.trim(),declaration:document.getElementById("b-declaration").checked})});
+      var data=await res.json().catch(function(){return{}});
+      if(!res.ok)throw new Error(data.error||"إرسال الكتاب فشل");
+      document.getElementById("book-form").reset(); setStatus("",null); loadDashboard(session);
+      showMsg(uploadMsg,"تم إرسال الكتاب — دخل حالة «تحت الاختبار» وسيظهر بعد موافقة إدارة المتجر.",true);
+    }catch(e){setStatus("",null);showMsg(uploadMsg,e.message||"فشل إرسال الكتاب — حاول مرة أخرى",false);}
+    finally{btn.disabled=false;}
+  });
+
+  // لو في جلسة محفوظة، جرّب تدخل طوالي
+  validSession().then(function (session) {
+    if (session) enterUpload(session);
+  }).catch(function () { /* بيبقى في صفحة الدخول */ });
+})();
+</script>
+
+<script src="/assets/store-nav.js?v=1" defer></script></body>
+</html>
